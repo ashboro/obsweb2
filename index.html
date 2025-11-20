@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carbon: The Backbone of Life - Study Kit</title>
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .sidebar {
+            transition: transform 0.3s ease-in-out;
+        }
+        .page-content {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .nav-link.active {
+            background-color: #0F766E; /* teal-700 */
+            color: #F0FDFA; /* teal-50 */
+        }
+        details > summary {
+            cursor: pointer;
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-300">
+    <div class="relative min-h-screen md:flex">
+        <!-- Mobile Nav Toggle -->
+        <div class="md:hidden flex justify-between items-center bg-slate-800 p-4 text-slate-100 sticky top-0 z-20">
+            <h1 class="text-xl font-bold">Study Kit Menu</h1>
+            <button id="mobile-menu-button" class="p-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="bg-slate-800 text-slate-200 w-64 space-y-6 py-7 px-2 absolute inset-y-0 left-0 transform -translate-x-full md:relative md:translate-x-0 transition duration-200 ease-in-out z-30 sidebar">
+            <a href="#" data-page="home" class="nav-link text-white flex items-center space-x-2 px-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-teal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2 1M4 7l2-1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5" />
+                </svg>
+                <span class="text-2xl font-extrabold">Carbon Study Kit</span>
+            </a>
+
+            <nav>
+                <div class="px-4 mb-2">
+                    <h3 class="text-xs uppercase text-slate-400 font-semibold tracking-wider">Core Content</h3>
+                </div>
+                <a href="#" data-page="home" class="nav-link block py-2.5 px-4 rounded transition duration-200 hover:bg-slate-700 hover:text-white">Home</a>
+                <a href="#" data-page="summary" class="nav-link block py-2.5 px-4 rounded transition duration-200 hover:bg-slate-700 hover:text-white">Summary & Key Points</a>
+                <a href="#" data-page="study-guide" class="nav-link block py-2.5 px-4 rounded transition duration-200 hover:bg-slate-700 hover:text-white">Detailed Study Guide</a>
+                <a href="#" data-page="mind-map" class="nav-link block py-2.5 px-4 rounded transition duration-200 hover:bg-slate-700 hover:text-white">Mind Map</a>
+
+                <div class="px-4 mt-6 mb-2">
+                    <h3 class="text-xs uppercase text-slate-400 font-semibold tracking-wider">Deeper Dive</h3>
+                </div>
+                <a href="#" data-page="outline" class="nav-link block py-2.5 px-4 rounded transition duration-200 hover:bg-slate-700 hover:text-white">Document Outline</a>
+                <a href="#" data-page="key-terms" class="nav-link block py-2.5 px-4 rounded transition duration-200 hover:bg-slate-700 hover:text-white">Key Terms & Concepts</a>
+                <a href="#" data-page="timeline" class="nav-link block py-2.5 px-4 rounded transition duration-200 hover:bg-slate-700 hover:text-white">Timeline of Discoveries</a>
+                <a href="#" data-page="applications" class="nav-link block py-2.5 px-4 rounded transition duration-200 hover:bg-slate-700 hover:text-white">Real-World Applications</a>
+                
+                <div class="px-4 mt-6 mb-2">
+                    <h3 class="text-xs uppercase text-slate-400 font-semibold tracking-wider">In-depth Study Path</h3>
+                </div>
+                <a href="#" data-page="study-path" class="nav-link block py-2.5 px-4 rounded transition duration-200 hover:bg-slate-700 hover:text-white">Study Path Index</a>
+                <a href="#" data-page="study-segment-1" class="nav-link block py-2.5 pl-8 pr-4 rounded transition duration-200 hover:bg-slate-700 hover:text-white">Segment 1: Building Blocks</a>
+                <a href="#" data-page="study-segment-2" class="nav-link block py-2.5 pl-8 pr-4 rounded transition duration-200 hover:bg-slate-700 hover:text-white">Segment 2: Carbon's Role</a>
+                <a href="#" data-page="study-segment-3" class="nav-link block py-2.5 pl-8 pr-4 rounded transition duration-200 hover:bg-slate-700 hover:text-white">Segment 3: Atomic Structure</a>
+
+                <div class="px-4 mt-6 mb-2">
+                    <h3 class="text-xs uppercase text-slate-400 font-semibold tracking-wider">Study Tools</h3>
+                </div>
+                <a href="#" data-page="glossary" class="nav-link block py-2.5 px-4 rounded transition duration-200 hover:bg-slate-700 hover:text-white">Glossary of Terms</a>
+                <a href="#" data-page="quiz-zone" class="nav-link block py-2.5 px-4 rounded transition duration-200 hover:bg-slate-700 hover:text-white">Quiz Zone</a>
+            </nav>
+        </aside>
+
+        <!-- Main content -->
+        <main class="flex-1 p-6 sm:p-10 bg-slate-900">
+            <div id="breadcrumb" class="text-sm text-slate-400 mb-4"></div>
+
+            <!-- Page: Home -->
+            <div id="page-home" class="page-content" style="display: block;">
+                <div class="bg-slate-800 rounded-lg shadow-lg p-8 mb-10">
+                    <h1 class="text-4xl font-bold text-white mb-2">Interactive PDF Lesson Study Kit</h1>
+                    <p class="text-lg text-slate-300">Welcome to your generated study kit on Carbon, the fundamental component of life. This page is the central hub for all the content created from your document. Use the links in the sidebar to navigate to the different sections.</p>
+                </div>
+                <div class="prose prose-invert max-w-none">
+                    <h2>Core Content</h2>
+                    <ul>
+                        <li><a href="#" class="internal-link" data-page="summary">Summary & Key Points</a></li>
+                        <li><a href="#" class="internal-link" data-page="outline">Document Outline</a></li>
+                        <li><a href="#" class="internal-link" data-page="study-guide">Detailed Study Guide</a></li>
+                        <li><a href="#" class="internal-link" data-page="mind-map">Mind Map Visualization</a></li>
+                    </ul>
+
+                    <h2>Deeper Dive</h2>
+                    <ul>
+                        <li><a href="#" class="internal-link" data-page="key-terms">Key Terms & Concepts</a></li>
+                        <li><a href="#" class="internal-link" data-page="timeline">Timeline of Discoveries</a></li>
+                        <li><a href="#" class="internal-link" data-page="applications">Real-World Applications</a></li>
+                        <li><a href="#" class="internal-link" data-page="study-path">In-depth Study Path</a></li>
+                    </ul>
+
+                    <h2>Study Tools</h2>
+                    <ul>
+                        <li><a href="#" class="internal-link" data-page="glossary">Glossary of Terms</a></li>
+                    </ul>
+
+                    <h2>Quizzes</h2>
+                    <ul>
+                        <li><a href="#" class="internal-link" data-page="quiz-zone">Multiple Choice Quiz</a></li>
+                        <li><a href="#" class="internal-link" data-page="quiz-zone">True/False Quiz</a></li>
+                        <li><a href="#" class="internal-link" data-page="quiz-zone">Short Answer Quiz</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Page: Summary -->
+            <div id="page-summary" class="page-content" style="display: none;">
+                <div class="prose prose-invert max-w-none">
+                    <h1>Summary & Key Points</h1>
+                    <img src="assets/summary_1.png" alt="Summary of Carbon's importance" class="rounded-lg shadow-md">
+                    <p>This document highlights the <strong>fundamental importance of carbon as the backbone of life's essential molecules</strong>, detailing its unique bonding capabilities and electron structure. It introduces key biological macromolecules and the role carbon plays in their formation.</p>
+                    <p>Here are the top 5 key takeaways:</p>
+                    <ol>
+                        <li><strong>Carbon is the Building Block of Life:</strong> All essential biological macromolecules like proteins, DNA, carbohydrates, and lipids are based on carbon.</li>
+                        <li><strong>Versatile Bonding Power:</strong> Carbon atoms can form up to four covalent bonds, making them ideal for constructing complex and diverse molecular structures.</li>
+                        <li><strong>Core of Organic Molecules:</strong> Carbon is the fundamental component of all organic molecules, which are critical for life.</li>
+                        <li><strong>Achieving Stability:</strong> Carbon has four electrons in its outer shell, allowing it to form four covalent bonds to achieve a stable "octet" configuration.</li>
+                        <li><strong>Foundation for Macromolecules:</strong> This unique bonding ability makes carbon the "backbone" element for the large, complex molecules that comprise cells.</li>
+                    </ol>
+                    <h2>Related Videos to Explore</h2>
+                    <h3>For the point: <strong><em>Carbon is the Building Block of Life:</em> All essential biological macromolecules like proteins, DNA, carbohydrates, and lipids are based on carbon.</strong></h3>
+                    <ul>
+                        <li><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHVMcjWw3BizPzxum6UXO0HukYCQXvRmvkLw6bKTriT0caD5lUPe_qt-oGohYUVZjMXj58IQtVeQm34-cF6okPHVhBOssqMGijwcfyO4JLGBmGN0zFULleVn0zzeSfDWsuMrGULhg==" target="_blank" rel="noopener noreferrer">What Makes Carbon so Important for Life?</a></li>
+                        <li><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFEOZ3suyAdljbbQGu1qsW0-miwZlpisolrCEQkpJE-53Cmex6Owu96-ACXWKSAc_-AfzGaqiqZgWKEf4n4dd1XNOts7-EExhdg_meN_kyZqVGwJoQcdswIAPJ-Qts8Zf1DHbFEmg==" target="_blank" rel="noopener noreferrer">Carbon The Elemental Fabric of Life</a></li>
+                        <li><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEF0mLIbs6ZPAh1xWZHE9X_vKk9T30FeV9hr1ZFuFY8mLlKmby_V5oo3ByvH9hwBIFc2Zr7k49DNGkFtjj1jLITmVbYOao1e0GxN3Z6-uVLrdoPorevVH-fyV799fN0XW1fptTR" target="_blank" rel="noopener noreferrer">Why Carbon Is The Most Important Element For Life? #biology #elements #science</a></li>
+                    </ul>
+                    <h3>For the point: <strong><em>Versatile Bonding Power:</em> Carbon atoms can form up to four covalent bonds, making them ideal for constructing complex and diverse molecular structures.</strong></h3>
+                    <ul>
+                        <li><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHoPMJMrztSAl2TwAlxG_iqoaef-XUZrCneg-ZaF1FSvdodFZqBcEX87KTDpiRPxc_ubqMcJ40N8O8Wytk3pTlDaWHseDkLJ0ThZ0rdM8D6p_wK5S1OGESgTX7bf1NBrzo7SA_Uja4=" target="_blank" rel="noopener noreferrer">Why Carbon Forms Four Bonds: The Role of Excitation</a></li>
+                        <li><a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGxUnMRqgtik06mguMmlAcNcIMfEatBQwpve6lDT-eWWvROaLrk1OcCdNo6flIoxoHIj09j2_JtCLegEYH4RSa1aXCN28fflg01WF4B41xPGgmmiojUYIB9M-H9XtbpatCs2dTl-EQ=" target="_blank" rel="noopener noreferrer">[Chemistry Unit 1] Lesson 2. Alkanes ⎜ Why carbon forms four bonds</a></li>
+                    </ul>
+                    <hr>
+                    <p>See also: <a href="#" class="internal-link" data-page="outline">Outline</a>, <a href="#" class="internal-link" data-page="glossary">Glossary</a></p>
+                </div>
+            </div>
+
+            <!-- Page: Outline -->
+            <div id="page-outline" class="page-content" style="display: none;">
+                <div class="prose prose-invert max-w-none">
+                    <h1>Document Outline</h1>
+                    <p>Here's a hierarchical outline of the document's main topics and sub-topics, structured for a mind map:</p>
+                    <p><strong>I. Learning Objectives</strong></p>
+                    <ul>
+                        <li>A. Explain why carbon is important for life</li>
+                        <li>B. Describe the role of functional groups in biological molecules <em>(Note: This objective is stated but not detailed in the provided text.)</em></li>
+                    </ul>
+                    <p><strong>II. Carbon: The Fundamental Component for Life</strong></p>
+                    <ul>
+                        <li>A. Carbon as the "Backbone" of Macromolecules
+                            <ol>
+                                <li>Definition of Macromolecules
+                                    <ul>
+                                        <li>a. Complex molecules comprising cells</li>
+                                        <li>b. Examples: Proteins, Nucleic Acids (RNA, DNA), Carbohydrates, Lipids</li>
+                                    </ul>
+                                </li>
+                                <li>Relationship to Organic Molecules
+                                    <ul>
+                                        <li>a. Macromolecules are a subset of organic molecules</li>
+                                        <li>b. Definition of Organic Molecules: Any carbon-containing liquid, solid, or gas</li>
+                                        <li>c. Essential importance for life</li>
+                                    </ul>
+                                </li>
+                            </ol>
+                        </li>
+                        <li>B. Unique Properties of Carbon Atoms
+                            <ol>
+                                <li>Electron Configuration
+                                    <ul>
+                                        <li>a. Atomic number 6 (6 electrons, 6 protons)</li>
+                                        <li>b. Inner shell: 2 electrons</li>
+                                        <li>c. Outer (second) shell: 4 electrons</li>
+                                    </ul>
+                                </li>
+                                <li>Bonding Capability
+                                    <ul>
+                                        <li>a. Forms up to four covalent bonds</li>
+                                        <li>b. Satisfies the octet rule (achieves a filled outermost shell)</li>
+                                        <li>c. Example: Methane (CH4)
+                                            <ul>
+                                                <li>i. Four hydrogen atoms</li>
+                                                <li>ii. Each forms a single covalent bond with carbon</li>
+                                                <li>iii. Carbon's outermost shell becomes filled</li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ol>
+                        </li>
+                    </ul>
+                    <p><strong>III. Hydrocarbons</strong> <em>(Note: This is a topic heading mentioned at the end, without further detail in the provided text.)</em></p>
+                    <hr>
+                    <p>For a more detailed explanation, see the <a href="#" class="internal-link" data-page="study-guide">Detailed Study Guide</a>.</p>
+                </div>
+            </div>
+
+            <!-- Page: Study Guide -->
+            <div id="page-study-guide" class="page-content" style="display: none;">
+                <div class="prose prose-invert max-w-none">
+                    <h1>Detailed Study Guide</h1>
+                    <h2>Understanding Carbon: The Foundation of Biological Molecules</h2>
+                    <p>This study guide provides a detailed explanation of why carbon is fundamental to life, focusing on its unique properties and its role in forming complex biological molecules.</p>
+                    <h3>I. Learning Objectives</h3>
+                    <p>By studying this material, you should be able to:</p>
+                    <ul>
+                        <li>Explain the critical importance of carbon for all forms of life.</li>
+                        <li>Understand the basic concept of functional groups in biological molecules, although this document primarily focuses on carbon's structural role.</li>
+                    </ul>
+                    <h3>II. Carbon: The Essential Building Block of Life</h3>
+                    <p>The document emphasizes that carbon is the "fundamental component" for life, serving as the core element around which all major biological molecules are built.</p>
+                    <h4>A. Macromolecules: The Complex Molecules of Life</h4>
+                    <p>Cells are composed of many intricate molecules known as <strong>macromolecules</strong>. These are large, complex molecules that perform a vast array of functions vital for life.</p>
+                    <ul>
+                        <li><strong>Examples of Macromolecules:</strong>
+                            <ul>
+                                <li><strong>Proteins:</strong> Essential for structure, function, and regulation of the body's tissues and organs.</li>
+                                <li><strong>Nucleic Acids (RNA and DNA):</strong> Carry genetic information and are central to heredity and protein synthesis.</li>
+                                <li><strong>Carbohydrates:</strong> Provide energy and structural support.</li>
+                                <li><strong>Lipids:</strong> Store energy, form cell membranes, and act as signaling molecules.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <h4>B. Organic Molecules: Carbon's Domain</h4>
+                    <p>Macromolecules are a specific subset of <strong>organic molecules</strong>. An organic molecule is broadly defined as <strong>any carbon-containing liquid, solid, or gas</strong>. The fact that macromolecules fall into this category underscores carbon's central role. These organic molecules are "especially important for life," signifying that carbon is not just present, but actively crucial in the chemistry of living systems.</p>
+                    <h3>III. The Unique Properties of Carbon Atoms</h3>
+                    <p>Carbon's ability to form the "backbone" of macromolecules stems from its distinctive atomic structure and bonding characteristics.</p>
+                    <h4>A. Electron Configuration and the Octet Rule</h4>
+                    <ul>
+                        <li><strong>Atomic Number:</strong> Carbon has an atomic number of 6, meaning it has six electrons and six protons.</li>
+                        <li><strong>Electron Shells:</strong>
+                            <ul>
+                                <li>The first (innermost) electron shell holds two electrons.</li>
+                                <li>The second (outermost) electron shell contains the remaining four electrons.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Incomplete Outer Shell:</strong> This leaves carbon with an incomplete outermost electron shell. To achieve stability, atoms strive to complete their outermost shell, often by having eight electrons (the "octet rule").</li>
+                    </ul>
+                    <h4>B. Versatile Covalent Bonding</h4>
+                    <ul>
+                        <li><strong>Four Covalent Bonds:</strong> Because carbon has four electrons in its outer shell, it can form up to <strong>four covalent bonds</strong> with other atoms. A covalent bond involves the sharing of electron pairs between atoms.</li>
+                        <li><strong>Satisfying the Octet Rule:</strong> By sharing electrons in four covalent bonds, carbon atoms successfully achieve a stable outer shell with eight electrons, thereby satisfying the octet rule.</li>
+                        <li><strong>"Backbone" Element:</strong> This remarkable versatility makes carbon an ideal element to serve as the basic structural component, or "backbone," for the incredibly diverse and complex macromolecules found in living organisms.</li>
+                    </ul>
+                    <h4>C. Methane (CH4) as an Example</h4>
+                    <p>The methane molecule (CH4) perfectly illustrates carbon's bonding capability:</p>
+                    <ul>
+                        <li>A central carbon atom is bonded to four hydrogen atoms.</li>
+                        <li>Each hydrogen atom forms a single covalent bond with the carbon atom, sharing a pair of electrons.</li>
+                        <li>This arrangement ensures that carbon's outermost shell is filled, making the molecule stable.</li>
+                    </ul>
+                    <h3>IV. Hydrocarbons</h3>
+                    <p>The document briefly mentions "Hydrocarbons." While not elaborated upon in this excerpt, hydrocarbons are organic compounds consisting entirely of hydrogen and carbon atoms. They form the basis of many fuels and play a significant role in understanding the structure and properties of more complex biological molecules.</p>
+                    <hr>
+                    <p>See also: <a href="#" class="internal-link" data-page="timeline">Timeline</a>, <a href="#" class="internal-link" data-page="applications">Applications</a>, <a href="#" class="internal-link" data-page="key-terms">Key Terms</a></p>
+                </div>
+            </div>
+            
+            <!-- Page: Mind Map -->
+            <div id="page-mind-map" class="page-content" style="display: none;">
+                <div class="prose prose-invert max-w-none">
+                    <h1>Mind Map</h1>
+                    <img src="assets/mind_map_2.png" alt="Mind Map of Carbon Concepts" class="rounded-lg shadow-md w-full">
+                    <hr>
+                    <p>See also: <a href="#" class="internal-link" data-page="outline">Document Outline</a></p>
+                </div>
+            </div>
+
+            <!-- Page: Key Terms & Concepts -->
+            <div id="page-key-terms" class="page-content" style="display: none;">
+                <div class="prose prose-invert max-w-none">
+                    <h1>Key Terms & Concepts</h1>
+                    <ul>
+                        <li>Learning Objectives
+                            <ul>
+                                <li>Explain why carbon is important for life</li>
+                                <li>Describe the role of functional groups in biological molecules</li>
+                            </ul>
+                        </li>
+                        <li>Macromolecules
+                            <ul>
+                                <li>Examples
+                                    <ul>
+                                        <li>Proteins</li>
+                                        <li>Nucleic acids
+                                            <ul>
+                                                <li>RNA</li>
+                                                <li>DNA</li>
+                                            </ul>
+                                        </li>
+                                        <li>Carbohydrates</li>
+                                        <li>Lipids</li>
+                                    </ul>
+                                </li>
+                                <li>Comprise cells</li>
+                                <li>Subset of organic molecules</li>
+                            </ul>
+                        </li>
+                        <li>Organic Molecules
+                            <ul>
+                                <li>Definition: Any carbon-containing liquid, solid, or gas</li>
+                                <li>Importance: Especially important for life</li>
+                            </ul>
+                        </li>
+                        <li>Carbon
+                            <ul>
+                                <li>Role in life
+                                    <ul>
+                                        <li>Fundamental component for macromolecules</li>
+                                        <li>Basic structural component / 'backbone' of macromolecules</li>
+                                    </ul>
+                                </li>
+                                <li>Unique properties
+                                    <ul>
+                                        <li>Forms covalent bonds
+                                            <ul>
+                                                <li>Up to four different atoms</li>
+                                                <li>Shares electron pairs</li>
+                                            </ul>
+                                        </li>
+                                        <li>Electron shell structure
+                                            <ul>
+                                                <li>Atomic number 6 (6 electrons, 6 protons)</li>
+                                                <li>Inner shell: 2 electrons</li>
+                                                <li>Second (outermost) shell: 4 electrons</li>
+                                                <li>Incomplete outermost shell</li>
+                                            </ul>
+                                        </li>
+                                        <li>Satisfies the octet rule
+                                            <ul>
+                                                <li>Results in a filled outermost shell</li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li>Example: Methane (CH4)
+                                    <ul>
+                                        <li>Four hydrogen atoms</li>
+                                        <li>Each forms a single covalent bond with carbon</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>Hydrocarbons</li>
+                    </ul>
+                    <hr>
+                    <p>See also: <a href="#" class="internal-link" data-page="study-guide">Detailed Study Guide</a></p>
+                </div>
+            </div>
+
+            <!-- Page: Timeline -->
+            <div id="page-timeline" class="page-content" style="display: none;">
+                <div class="prose prose-invert max-w-none">
+                    <h1>Timeline of Discoveries</h1>
+                    <div class="space-y-8 border-l-2 border-slate-600 ml-3 pl-8">
+                        <div class="relative">
+                            <div class="absolute -left-10 h-4 w-4 bg-teal-400 rounded-full mt-1.5"></div>
+                            <h3 class="text-xl font-semibold text-white">1838: Coining of the term "Protein"</h3>
+                            <p class="text-slate-400">By: Jöns Jacob Berzelius</p>
+                            <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGyAQvziPzvkGR-_r7P0aBndrlNVZdDQYikOKfpjPy22OjbUcWMAGT8stUQ6XIu3Mdf-SR5nkxKuOYaEyrgbHv6WmTSKFCZmtdDOsjv5_Qe0i-pdzsK9nZtPB0TH6GDcqQdZRf3mxjXq178QxQHBEizOUGznhoQkxUlhe0=" target="_blank" rel="noopener noreferrer" class="text-teal-400 hover:text-teal-300">Source &rarr;</a>
+                        </div>
+                        <div class="relative">
+                            <div class="absolute -left-10 h-4 w-4 bg-teal-400 rounded-full mt-1.5"></div>
+                            <h3 class="text-xl font-semibold text-white">1869: Isolation of DNA</h3>
+                            <p class="text-slate-400">By: Friedrich Miescher</p>
+                            <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFpMvMhPrmnqfEX-sPq4wAnXUYKfF3zhnEZdUCZ_S-e8F_zJu4MLJQoPY6hOcwBsyyVPcEyxZyCy-KHDqf39nGvwjnwX_MI4b5M9Eh-6ypwBojUwGl8rGv6jhB-yhCrIwm5IoY_xwqFN51lyvq5mzKbRop0e22spBz-nGUS7Mzreysd" target="_blank" rel="noopener noreferrer" class="text-teal-400 hover:text-teal-300">Source &rarr;</a>
+                        </div>
+                        <div class="relative">
+                            <div class="absolute -left-10 h-4 w-4 bg-teal-400 rounded-full mt-1.5"></div>
+                            <h3 class="text-xl font-semibold text-white">1913: Discovery of the Atomic Number concept</h3>
+                            <p class="text-slate-400">By: Henry Moseley</p>
+                            <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHdyMRJW6r1VwBdXkmPQaezm2F58ESEjwJn9GbQoZq8imjd-tR_IUxo-62Oiq_Q0ooYjU2f6Pyp--OVXWLYsByK0IQXwHUWOH7-8FbWjk0563ZkBaVvZic0sKeCsWAPNUWspGZVROl3mqT1joshsltpnVA7WDQj_nz6A_nSqOIVjhHIl7aKIVjQvo8Z5KN-fKeTTYd82d3QLXRznbk1Nzj5heIiuNNleHekoRSjrGdCkHq0fJTGF4J_w0hRSf0sDtFE=" target="_blank" rel="noopener noreferrer" class="text-teal-400 hover:text-teal-300">Source &rarr;</a>
+                        </div>
+                        <div class="relative">
+                            <div class="absolute -left-10 h-4 w-4 bg-teal-400 rounded-full mt-1.5"></div>
+                            <h3 class="text-xl font-semibold text-white">1916: Proposal of Covalent Bonding</h3>
+                            <p class="text-slate-400">By: Gilbert N. Lewis</p>
+                            <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF1buWt9kuBb6jkh9JQeNZPnBHSHrotc40ETz7E-gTrh-iQ5g9gng9vs8y3YcP8ax42TInj_0PGv0_Ldjn083uajxHLNGb5uYFs4TptO14dlX7oX3dpT-WItl2pfh5EmjblJw8O9TMjsjlBpZ7ermrYMy1ri6H3s1RzId4KJy8ndmVya5UfNSeLbC2ZviYJpg=" target="_blank" rel="noopener noreferrer" class="text-teal-400 hover:text-teal-300">Source &rarr;</a>
+                        </div>
+                        <div class="relative">
+                            <div class="absolute -left-10 h-4 w-4 bg-teal-400 rounded-full mt-1.5"></div>
+                            <h3 class="text-xl font-semibold text-white">1916: Formulation of the Octet Rule</h3>
+                            <p class="text-slate-400">By: Gilbert N. Lewis</p>
+                            <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHj_H-fGnqWlIcFh-ILCb86CuWXGgkKlrspmWkZXsVWGI73IfSvwZzhmUQDAfDxLHUtHFWmo91nOw7OTyRK95-Yh68R9JAki7Wac06awndCx0TUdoTG3bPRgJwyjiu87fVw_F-9ZSztaw7h001r1myZMwbvoU1WMf2cXTWg" target="_blank" rel="noopener noreferrer" class="text-teal-400 hover:text-teal-300">Source &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page: Applications -->
+            <div id="page-applications" class="page-content" style="display: none;">
+                <div class="prose prose-invert max-w-none">
+                    <h1>Real-World Applications</h1>
+                    <h2>Technology</h2>
+                    <p>Carbon's ability to form stable bonds is harnessed in advanced materials like graphene and carbon nanotubes, which are used in next-generation electronics, such as flexible circuits, organic light-emitting diodes (OLEDs) for displays and lighting, and organic photovoltaics (OPVs) for solar cells. These materials also enhance energy storage devices like lithium-ion batteries and supercapacitors, and are crucial in fuel cell construction.</p>
+                    <h2>Medicine</h2>
+                    <p>The stable carbon-carbon backbone is fundamental to pharmaceuticals, enabling the creation of metabolically stable synthetic drugs that can be taken less frequently, such as once a day. Furthermore, carbon nanomaterials like carbon nanotubes are being explored for targeted drug delivery, where they can carry therapeutic agents directly into cells, and for gene therapy, acting as carriers for genetic material. Hydrocarbons are also found in various medical products including oil supplements, vaccines, injections, pills, and anesthetics like halothane.</p>
+                    <h2>Engineering</h2>
+                    <p>Organic molecules serve as the building blocks for polymers, which are extensively used in plastics, fibers, coatings, and adhesives, integral to industries like packaging, construction, and automotive manufacturing. Carbon fiber, leveraging carbon's strong bonding capabilities, is a lightweight and high-strength material used in aerospace components, such as engine blades and aircraft structures, significantly improving performance.</p>
+                    <h2>Daily Life</h2>
+                    <p>Hydrocarbons, which are organic molecules primarily composed of carbon and hydrogen, are widely used as fuels in everyday life. This includes natural gas for heating and cooking, gasoline and diesel for transportation, and propane and butane for gas grills and lighters. Additionally, hydrocarbons are present in many common products such as lubricants, waxes, and asphalt for paving roads.</p>
+                    <p>The complex macromolecules essential for life—proteins, nucleic acids (DNA and RNA), carbohydrates, and lipids—all have a fundamental carbon backbone. These organic molecules are consumed daily as food, providing energy (carbohydrates, lipids) and structural components (proteins) vital for all living organisms, demonstrating carbon's indispensable role in biology and nutrition.</p>
+                </div>
+            </div>
+            
+            <!-- Page: Study Path -->
+            <div id="page-study-path" class="page-content" style="display: none;">
+                <div class="prose prose-invert max-w-none">
+                    <h1>In-depth Study Path</h1>
+                    <p>This is a guided path through the core concepts of the document. Start with the first topic and follow the links to proceed.</p>
+                    <ul>
+                        <li><a href="#" class="internal-link text-xl" data-page="study-segment-1">Segment 1: The Building Blocks of Life: Macromolecules and Organic Chemistry</a></li>
+                        <li><a href="#" class="internal-link text-xl" data-page="study-segment-2">Segment 2: Carbon's Central Role in Biological Molecules</a></li>
+                        <li><a href="#" class="internal-link text-xl" data-page="study-segment-3">Segment 3: Carbon's Atomic Structure and Versatile Bonding</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Page: Study Segment 1 -->
+            <div id="page-study-segment-1" class="page-content" style="display: none;">
+                <div class="prose prose-invert max-w-none">
+                    <h1>Segment 1: The Building Blocks of Life: Macromolecules and Organic Chemistry</h1>
+                    <img src="assets/1_segment_1__the_building_blocks_of_life__macromolecules_and_organic_chemistry_3.png" alt="Building blocks of life" class="rounded-lg shadow-md">
+                    <p>This segment introduces the fundamental chemical components that make up living cells. <strong>Macromolecules</strong> are identified as complex molecules that form the basis of cellular structure and function. Key examples of these vital macromolecules include:</p>
+                    <ul>
+                        <li><strong>Proteins</strong>: Involved in almost all biological processes.</li>
+                        <li><strong>Nucleic Acids (RNA and DNA)</strong>: Crucial for genetic information storage and transfer.</li>
+                        <li><strong>Carbohydrates</strong>: Serve as energy sources and structural components.</li>
+                        <li><strong>Lipids</strong>: Essential for cell membranes and energy storage.</li>
+                    </ul>
+                    <p>These macromolecules are further classified as a subset of <strong>organic molecules</strong>. An organic molecule is broadly defined as <strong>any carbon-containing liquid, solid, or gas</strong>. The document emphasizes that these organic molecules, and by extension the macromolecules they encompass, are "especially important for life," highlighting their indispensable role in biological systems.</p>
+                    <hr>
+                    <div class="flex justify-end">
+                        <a href="#" class="internal-link text-teal-400 hover:text-teal-300 font-semibold" data-page="study-segment-2">Next: Segment 2: Carbon's Central Role &rarr;</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Page: Study Segment 2 -->
+            <div id="page-study-segment-2" class="page-content" style="display: none;">
+                <div class="prose prose-invert max-w-none">
+                    <h1>Segment 2: Carbon's Central Role in Biological Molecules</h1>
+                    <img src="assets/2_segment_2__carbon_s_central_role_in_biological_molecules_4.png" alt="Carbon's central role" class="rounded-lg shadow-md">
+                    <p>Building upon the concept of macromolecules, this segment establishes carbon as the singular, foundational element for all of them. The document explicitly states that carbon is the "fundamental component for all of these macromolecules." This is not merely a descriptive fact but highlights carbon's unique suitability as the structural basis for life's complex molecules. Carbon is described as the "basic structural component," or "backbone," of macromolecules, implying that its atoms form the skeletal framework to which other atoms and functional groups attach, enabling the vast diversity and complexity required for life.</p>
+                    <hr>
+                    <div class="flex justify-between">
+                        <a href="#" class="internal-link text-teal-400 hover:text-teal-300 font-semibold" data-page="study-segment-1">&larr; Previous: Segment 1</a>
+                        <a href="#" class="internal-link text-teal-400 hover:text-teal-300 font-semibold" data-page="study-segment-3">Next: Segment 3: Atomic Structure &rarr;</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Page: Study Segment 3 -->
+            <div id="page-study-segment-3" class="page-content" style="display: none;">
+                <div class="prose prose-invert max-w-none">
+                    <h1>Segment 3: Carbon's Atomic Structure and Versatile Bonding</h1>
+                    <img src="assets/3_segment_3__carbon_s_atomic_structure_and_versatile_bonding_5.png" alt="Carbon's atomic structure" class="rounded-lg shadow-md">
+                    <p>This segment delves into the atomic properties of carbon that enable its central role in life. Carbon's unique ability to form diverse molecular structures stems from its electron configuration:</p>
+                    <ul>
+                        <li><strong>Atomic Number:</strong> Carbon has an atomic number of 6, meaning it possesses six electrons and six protons.</li>
+                        <li><strong>Electron Shells:</strong> Its inner electron shell is filled with two electrons, leaving four electrons in its second, outermost shell. This makes the outermost shell "incomplete."</li>
+                    </ul>
+                    <p>To achieve a stable configuration, carbon atoms strive to complete their outermost electron shell, typically by having eight electrons—a principle known as the <strong>octet rule</strong>. Carbon accomplishes this by forming up to <strong>four covalent bonds</strong> with other atoms. In a covalent bond, atoms share electron pairs. The document uses the <strong>methane molecule (CH4)</strong> as a prime example: a central carbon atom forms a single covalent bond with each of four hydrogen atoms, sharing electron pairs and thereby completing its outermost shell. This versatility in bonding allows carbon to construct the vast array of complex and stable molecules essential for life.</p>
+                    <hr>
+                    <div class="flex justify-start">
+                        <a href="#" class="internal-link text-teal-400 hover:text-teal-300 font-semibold" data-page="study-segment-2">&larr; Previous: Segment 2</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page: Glossary -->
+            <div id="page-glossary" class="page-content" style="display: none;">
+                <div class="prose prose-invert max-w-none">
+                    <h1>Glossary of Key Terms</h1>
+                    <div class="space-y-6">
+                        <div>
+                            <h2 class="text-xl font-semibold text-teal-300 border-b border-slate-600 pb-2 mb-2">Learning Objectives</h2>
+                            <p>Statements outlining what a student will be able to do by the end of the section, such as explaining carbon's importance and describing functional groups.</p>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-semibold text-teal-300 border-b border-slate-600 pb-2 mb-2">Macromolecules</h2>
+                            <p>Many complex molecules, such as proteins, nucleic acids (RNA and DNA), carbohydrates, and lipids, that comprise cells and are a subset of organic molecules.</p>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-semibold text-teal-300 border-b border-slate-600 pb-2 mb-2">Organic molecules</h2>
+                            <p>Any carbon-containing liquid, solid, or gas that is especially important for life.</p>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-semibold text-teal-300 border-b border-slate-600 pb-2 mb-2">Carbon</h2>
+                            <p>The fundamental component for all biological macromolecules, possessing unique properties that allow it to form covalent bonds with up to four different atoms, serving as their basic structural 'backbone'.</p>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-semibold text-teal-300 border-b border-slate-600 pb-2 mb-2">Covalent bonds</h2>
+                            <p>Bonds formed by carbon atoms sharing electron pairs with other atoms, up to four, to satisfy the octet rule.</p>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-semibold text-teal-300 border-b border-slate-600 pb-2 mb-2">Octet rule</h2>
+                            <p>The principle that carbon atoms satisfy by forming up to four covalent bonds, resulting in a filled outermost electron shell.</p>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-semibold text-teal-300 border-b border-slate-600 pb-2 mb-2">Methane (CH4)</h2>
+                            <p>A molecule that provides an example of how a carbon atom forms four single covalent bonds, each with a hydrogen atom, resulting in a filled outermost shell.</p>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-semibold text-teal-300 border-b border-slate-600 pb-2 mb-2">Hydrocarbons</h2>
+                            <p>A topic heading mentioned in the document, implying a class of compounds related to carbon.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page: Quiz Zone -->
+            <div id="page-quiz-zone" class="page-content" style="display: none;">
+                <div class="prose prose-invert max-w-none">
+                    <h1>Quiz Zone</h1>
+                    <p>Test your knowledge with the quizzes below.</p>
+
+                    <hr class="my-8">
+                    
+                    <h2 class="text-2xl font-bold">Multiple Choice Quiz</h2>
+                    <div id="mc-quiz-container" class="space-y-6">
+                        <!-- Question 1 -->
+                        <div class="mc-question bg-slate-800 p-6 rounded-lg">
+                            <p class="font-semibold mb-4">1. Which of the following is a key characteristic of macromolecules as described in the document?</p>
+                            <div class="space-y-2">
+                                <label class="flex items-center"><input type="radio" name="q1" value="0" class="mr-2 h-4 w-4 accent-teal-500"> They are inorganic molecules.</label>
+                                <label class="flex items-center"><input type="radio" name="q1" value="1" class="mr-2 h-4 w-4 accent-teal-500"> They are always gases at room temperature.</label>
+                                <label class="flex items-center"><input type="radio" name="q1" value="2" class="mr-2 h-4 w-4 accent-teal-500"> They are complex molecules that comprise cells.</label>
+                                <label class="flex items-center"><input type="radio" name="q1" value="3" class="mr-2 h-4 w-4 accent-teal-500"> They contain no carbon.</label>
+                            </div>
+                        </div>
+                        <!-- Question 2 -->
+                        <div class="mc-question bg-slate-800 p-6 rounded-lg">
+                            <p class="font-semibold mb-4">2. What is the primary reason carbon is considered the 'fundamental component' and 'backbone' of biological macromolecules?</p>
+                            <div class="space-y-2">
+                                <label class="flex items-center"><input type="radio" name="q2" value="0" class="mr-2 h-4 w-4 accent-teal-500"> It is the most abundant element on Earth.</label>
+                                <label class="flex items-center"><input type="radio" name="q2" value="1" class="mr-2 h-4 w-4 accent-teal-500"> It can form covalent bonds to as many as four different atoms.</label>
+                                <label class="flex items-center"><input type="radio" name="q2" value="2" class="mr-2 h-4 w-4 accent-teal-500"> It is an inert gas and very stable.</label>
+                                <label class="flex items-center"><input type="radio" name="q2" value="3" class="mr-2 h-4 w-4 accent-teal-500"> It serves primarily as an energy source.</label>
+                            </div>
+                        </div>
+                        <!-- Question 3 -->
+                        <div class="mc-question bg-slate-800 p-6 rounded-lg">
+                            <p class="font-semibold mb-4">3. How many electrons does a carbon atom have in its outermost electron shell?</p>
+                            <div class="space-y-2">
+                                <label class="flex items-center"><input type="radio" name="q3" value="0" class="mr-2 h-4 w-4 accent-teal-500"> Two</label>
+                                <label class="flex items-center"><input type="radio" name="q3" value="1" class="mr-2 h-4 w-4 accent-teal-500"> Four</label>
+                                <label class="flex items-center"><input type="radio" name="q3" value="2" class="mr-2 h-4 w-4 accent-teal-500"> Six</label>
+                                <label class="flex items-center"><input type="radio" name="q3" value="3" class="mr-2 h-4 w-4 accent-teal-500"> Eight</label>
+                            </div>
+                        </div>
+                        <!-- Question 4 -->
+                        <div class="mc-question bg-slate-800 p-6 rounded-lg">
+                            <p class="font-semibold mb-4">4. What rule do carbon atoms satisfy by forming up to four covalent bonds with other atoms?</p>
+                            <div class="space-y-2">
+                                <label class="flex items-center"><input type="radio" name="q4" value="0" class="mr-2 h-4 w-4 accent-teal-500"> The Law of Conservation of Mass</label>
+                                <label class="flex items-center"><input type="radio" name="q4" value="1" class="mr-2 h-4 w-4 accent-teal-500"> The Law of Multiple Proportions</label>
+                                <label class="flex items-center"><input type="radio" name="q4" value="2" class="mr-2 h-4 w-4 accent-teal-500"> The Octet Rule</label>
+                                <label class="flex items-center"><input type="radio" name="q4" value="3" class="mr-2 h-4 w-4 accent-teal-500"> The Pauli Exclusion Principle</label>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="submit-mc-quiz" class="mt-6 bg-teal-600 text-white font-bold py-2 px-4 rounded hover:bg-teal-700 transition duration-200">Submit Quiz</button>
+                    <div id="mc-quiz-results" class="mt-4 text-lg font-semibold"></div>
+                    
+                    <hr class="my-8">
+
+                    <h2 class="text-2xl font-bold">True/False Quiz</h2>
+                    <p>The answers and explanations are available immediately below each question.</p>
+                    <div class="space-y-6 mt-4">
+                        <div class="bg-slate-800 p-6 rounded-lg">
+                            <p class="font-semibold">1. All macromolecules, such as proteins and nucleic acids, are considered a subset of organic molecules.</p>
+                            <details class="mt-4">
+                                <summary class="text-teal-400 font-semibold inline-block">View Answer & Explanation</summary>
+                                <div class="mt-2 pt-2 border-t border-slate-600">
+                                    <p><strong>Correct Answer:</strong> True</p>
+                                    <p><em>Explanation: The document states, 'The macromolecules are a subset of organic molecules... that are especially important for life.'</em></p>
+                                </div>
+                            </details>
+                        </div>
+                        <div class="bg-slate-800 p-6 rounded-lg">
+                            <p class="font-semibold">2. A carbon atom has eight electrons in its outermost electron shell before forming any bonds.</p>
+                            <details class="mt-4">
+                                <summary class="text-teal-400 font-semibold inline-block">View Answer & Explanation</summary>
+                                <div class="mt-2 pt-2 border-t border-slate-600">
+                                    <p><strong>Correct Answer:</strong> False</p>
+                                    <p><em>Explanation: The document explains that carbon has 'six electrons and six protons... leaving four in the second shell,' which is its outermost shell, making it incomplete.</em></p>
+                                </div>
+                            </details>
+                        </div>
+                        <div class="bg-slate-800 p-6 rounded-lg">
+                            <p class="font-semibold">3. The methane molecule (CH4) shows carbon forming single covalent bonds with its four hydrogen atoms, resulting in a filled outermost shell for carbon.</p>
+                            <details class="mt-4">
+                                <summary class="text-teal-400 font-semibold inline-block">View Answer & Explanation</summary>
+                                <div class="mt-2 pt-2 border-t border-slate-600">
+                                    <p><strong>Correct Answer:</strong> True</p>
+                                    <p><em>Explanation: The document provides methane as an example: 'Each of its four hydrogen atoms forms a single covalent bond with the carbon atom by sharing a pair of electrons. This results in a filled outermost shell.'</em></p>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <hr class="my-8">
+                    
+                    <h2 class="text-2xl font-bold">Short Answer Quiz</h2>
+                    <p>Consider these questions to deepen your understanding.</p>
+                    <div class="space-y-6 mt-4">
+                        <div class="bg-slate-800 p-6 rounded-lg">
+                           <p class="font-semibold">1. The document highlights that carbon is the 'fundamental component' and 'backbone' for all biological macromolecules. Explain how carbon's electron configuration and its ability to satisfy the octet rule directly enable this central structural role, making it ideal for forming diverse and complex molecules.</p>
+                        </div>
+                         <div class="bg-slate-800 p-6 rounded-lg">
+                           <p class="font-semibold">2. Consider the example of methane (CH4) where carbon forms four single covalent bonds. If carbon atoms were only able to form two covalent bonds, how would this limitation fundamentally impact the ability to create the complex, diverse structures of macromolecules like proteins and nucleic acids necessary for life?</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sidebar = document.getElementById('sidebar');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const navLinks = document.querySelectorAll('.nav-link, .internal-link');
+            const pageContents = document.querySelectorAll('.page-content');
+            const breadcrumb = document.getElementById('breadcrumb');
+
+            const pageTitles = {
+                'home': 'Home',
+                'summary': 'Summary & Key Points',
+                'outline': 'Document Outline',
+                'study-guide': 'Detailed Study Guide',
+                'mind-map': 'Mind Map',
+                'key-terms': 'Key Terms & Concepts',
+                'timeline': 'Timeline of Discoveries',
+                'applications': 'Real-World Applications',
+                'study-path': 'In-depth Study Path',
+                'study-segment-1': 'Study Path / Segment 1',
+                'study-segment-2': 'Study Path / Segment 2',
+                'study-segment-3': 'Study Path / Segment 3',
+                'glossary': 'Glossary of Terms',
+                'quiz-zone': 'Quiz Zone',
+            };
+
+            function updateActiveLink(pageId) {
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                    if (link.dataset.page === pageId) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+
+            function showPage(pageId) {
+                pageContents.forEach(page => {
+                    page.style.display = 'none';
+                });
+                const pageToShow = document.getElementById(`page-${pageId}`);
+                if (pageToShow) {
+                    pageToShow.style.display = 'block';
+                    updateBreadcrumbs(pageId);
+                    updateActiveLink(pageId);
+                    window.scrollTo(0, 0);
+                }
+            }
+
+            function updateBreadcrumbs(pageId) {
+                const title = pageTitles[pageId] || 'Page';
+                breadcrumb.innerHTML = `<a href="#" data-page="home" class="internal-link hover:text-teal-400">Home</a> &gt; <span class="text-white">${title}</span>`;
+                // Re-attach event listeners for newly created breadcrumb links
+                breadcrumb.querySelectorAll('.internal-link').forEach(link => {
+                    link.addEventListener('click', handleNavClick);
+                });
+            }
+
+            function handleNavClick(event) {
+                event.preventDefault();
+                const pageId = event.currentTarget.dataset.page;
+                if (pageId) {
+                    showPage(pageId);
+                    if (window.innerWidth < 768) { // md breakpoint
+                       sidebar.classList.add('-translate-x-full');
+                    }
+                }
+            }
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', handleNavClick);
+            });
+
+            mobileMenuButton.addEventListener('click', () => {
+                sidebar.classList.toggle('-translate-x-full');
+            });
+
+            // Set initial state
+            showPage('home');
+
+            // --- MC Quiz Logic ---
+            const mcQuizContainer = document.getElementById('mc-quiz-container');
+            const submitMCQuizButton = document.getElementById('submit-mc-quiz');
+            const mcQuizResults = document.getElementById('mc-quiz-results');
+
+            const mcAnswers = {
+                q1: 2,
+                q2: 1,
+                q3: 1,
+                q4: 2
+            };
+
+            submitMCQuizButton.addEventListener('click', () => {
+                let score = 0;
+                const totalQuestions = Object.keys(mcAnswers).length;
+                
+                const questions = mcQuizContainer.querySelectorAll('.mc-question');
+
+                questions.forEach((question, index) => {
+                    const qName = `q${index + 1}`;
+                    const selected = question.querySelector(`input[name="${qName}"]:checked`);
+                    
+                    // Reset styling
+                    question.querySelectorAll('label').forEach(label => {
+                        label.classList.remove('text-green-400', 'text-red-400');
+                    });
+
+                    if (selected) {
+                        const selectedAnswer = parseInt(selected.value);
+                        const correctAnswer = mcAnswers[qName];
+                        
+                        const selectedLabel = selected.parentElement;
+
+                        if (selectedAnswer === correctAnswer) {
+                            score++;
+                            selectedLabel.classList.add('text-green-400');
+                        } else {
+                            selectedLabel.classList.add('text-red-400');
+                            // Highlight correct answer
+                            const correctLabel = question.querySelector(`input[value="${correctAnswer}"]`).parentElement;
+                            correctLabel.classList.add('text-green-400');
+                        }
+                    }
+                });
+
+                mcQuizResults.textContent = `You scored ${score} out of ${totalQuestions}.`;
+                if (score === totalQuestions) {
+                    mcQuizResults.classList.add('text-green-400');
+                    mcQuizResults.classList.remove('text-red-400');
+                } else {
+                    mcQuizResults.classList.add('text-red-400');
+                    mcQuizResults.classList.remove('text-green-400');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
